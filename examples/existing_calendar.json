@@ -1,0 +1,24 @@
+[
+  {
+    "title": "课程设计答辩",
+    "start_time": "2025-06-21T09:20",
+    "duration_minutes": 60,
+    "priority": 1,
+    "category": "study",
+    "location": "305实验室",
+    "recurrence": {
+      "type": "single"
+    }
+  },
+  {
+    "title": "低优先级夜间整理资料",
+    "start_time": "2025-06-21T20:30",
+    "duration_minutes": 90,
+    "priority": 3,
+    "category": "life",
+    "location": "宿舍",
+    "recurrence": {
+      "type": "single"
+    }
+  }
+]

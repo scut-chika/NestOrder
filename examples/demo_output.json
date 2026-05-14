@@ -1,0 +1,124 @@
+{
+  "extracted_tasks": [
+    {
+      "title": "明天上午9点到305实验室提交实验报告",
+      "start_time": "2025-06-21T09:00",
+      "duration_minutes": 60,
+      "priority": 1,
+      "category": "study",
+      "location": "305实验室",
+      "recurrence": {
+        "type": "single",
+        "detail": null,
+        "until": null
+      },
+      "source": "明天上午9点到305实验室提交实验报告，逾期扣分",
+      "reminder": true,
+      "confidence": 0.78,
+      "duration": 60
+    },
+    {
+      "title": "周五下班前上传项目进度报告",
+      "start_time": "2025-06-27T17:30",
+      "duration_minutes": 60,
+      "priority": 2,
+      "category": "work",
+      "location": null,
+      "recurrence": {
+        "type": "single",
+        "detail": null,
+        "until": null
+      },
+      "source": "周五下班前上传项目进度报告，命名格式是学号_姓名_V2",
+      "reminder": true,
+      "confidence": 0.78,
+      "duration": 60
+    },
+    {
+      "title": "晚上八点记得复诊",
+      "start_time": "2025-06-20T20:00",
+      "duration_minutes": 60,
+      "priority": 2,
+      "category": "health",
+      "location": "医院",
+      "recurrence": {
+        "type": "single",
+        "detail": null,
+        "until": null
+      },
+      "source": "晚上八点记得复诊，医院在社区医院",
+      "reminder": true,
+      "confidence": 0.78,
+      "duration": 60
+    },
+    {
+      "title": "下周一下午3点开产品复盘会",
+      "start_time": "2025-06-30T15:00",
+      "duration_minutes": 60,
+      "priority": 3,
+      "category": "other",
+      "location": "A座302",
+      "recurrence": {
+        "type": "single",
+        "detail": null,
+        "until": null
+      },
+      "source": "下周一下午3点开产品复盘会，地点A座302",
+      "reminder": true,
+      "confidence": 0.78,
+      "duration": 60
+    }
+  ],
+  "conflicts": [
+    {
+      "event_a": "明天上午9点到305实验室提交实验报告",
+      "event_b": "课程设计答辩",
+      "reason": "time overlap or insufficient commute buffer (0 min)",
+      "suggested_action": "Keep '明天上午9点到305实验室提交实验报告' first and reschedule '课程设计答辩'."
+    }
+  ],
+  "suggestions": [
+    {
+      "kind": "health_guardian",
+      "message": "Sleep quality is low. Consider postponing low-priority evening task '低优先级夜间整理资料'.",
+      "related_event": "低优先级夜间整理资料",
+      "severity": "warning"
+    },
+    {
+      "kind": "environment_adapter",
+      "message": "Rain is expected in Guangzhou. Bring an umbrella for '明天上午9点到305实验室提交实验报告'.",
+      "related_event": "明天上午9点到305实验室提交实验报告",
+      "severity": "info"
+    },
+    {
+      "kind": "environment_adapter",
+      "message": "Rain is expected in Guangzhou. Bring an umbrella for '晚上八点记得复诊'.",
+      "related_event": "晚上八点记得复诊",
+      "severity": "info"
+    },
+    {
+      "kind": "environment_adapter",
+      "message": "Rain is expected in Guangzhou. Bring an umbrella for '课程设计答辩'.",
+      "related_event": "课程设计答辩",
+      "severity": "info"
+    },
+    {
+      "kind": "proactive_reminder",
+      "message": "High-priority task detected: '明天上午9点到305实验室提交实验报告'. Confirm reminder and calendar insertion.",
+      "related_event": "明天上午9点到305实验室提交实验报告",
+      "severity": "critical"
+    },
+    {
+      "kind": "proactive_reminder",
+      "message": "High-priority task detected: '课程设计答辩'. Confirm reminder and calendar insertion.",
+      "related_event": "课程设计答辩",
+      "severity": "critical"
+    }
+  ],
+  "trace": [
+    "cleaned_messages=6",
+    "extracted_tasks=4",
+    "conflicts=1",
+    "suggestions=6"
+  ]
+}

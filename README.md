@@ -1,76 +1,119 @@
-# NestOrder / InfoMate AI Information Assistant
+# NestOrder AI Assistant
 
-NestOrder is an AI information assistant prototype that extracts tasks and schedules from fragmented chat records, then turns them into structured calendar-ready data.
+NestOrder is an AI information assistant that turns fragmented chat messages into structured schedules, conflict alerts and proactive suggestions.
 
-The project was developed for an AI system design course and won a university-level outstanding project award.
-
-## Problem
-
-Modern users switch across WeChat, email, work groups, family chats, and calendar tools. Important tasks are often mixed with casual messages, creating information overload and hidden coordination work.
-
-NestOrder explores a lightweight flow:
+This public repository reconstructs the **AI core** from the course project report. The original frontend/mobile app is not included; this package focuses on the runnable reasoning chain:
 
 ```text
-Chat / email / system context
-        ↓
-Message filtering and task extraction
-        ↓
-Structured JSON generation
-        ↓
-Calendar reminders, task pool, conflict detection, suggestions
+raw WeChat/email-style messages
+  -> message cleaning
+  -> task extraction and priority assessment
+  -> structured schedule JSON
+  -> DAG-style conflict detection
+  -> proactive reminders and suggestions
 ```
+
+## Why This Project Exists
+
+The project starts from two real pain points described in the report:
+
+- Information overload: users switch across WeChat, email and work groups, where important tasks are buried inside casual chat.
+- Invisible cognitive labor: family and personal schedules require continuous remembering, coordinating and emotional support.
+
+NestOrder explores a human-AI collaboration pattern where AI organizes information and proposes actions, while the user keeps confirmation and control.
 
 ## Features
 
-- Extract schedule and task information from chat-like text.
-- Classify priority and category for reminders.
-- Convert unstructured messages into standard JSON.
-- Support a hybrid route: cloud LLM for extraction, local model for structure generation.
-- Provide a mock endpoint for demos without external API keys.
+- Extract task-like information from noisy chat records.
+- Infer time, location, category, duration, priority and recurrence.
+- Output calendar-ready JSON.
+- Detect schedule conflicts with commute buffers.
+- Generate proactive suggestions for sleep, weather and urgent tasks.
+- Provide a local deterministic fallback, so the demo runs without private model weights or API keys.
+- Keep extension points for Qwen/DeepSeek/LoRA-based extraction models.
 
-## Architecture
+## Project Structure
 
-![Architecture](docs/architecture.png)
+```text
+src/nestorder_ai/
+  message_cleaner.py   # chat cleaning and noise removal
+  extractor.py         # local fallback for task extraction and field inference
+  conflict.py          # DAG-style conflict scan and priority-based adjustment
+  recommender.py       # health/weather/priority proactive suggestions
+  pipeline.py          # end-to-end orchestration
+  api.py               # FastAPI app
+examples/
+  sample_messages_zh.txt
+  existing_calendar.json
+  context.json
+docs/
+  ai_pipeline.md
+  concluding-report.pdf
+```
 
-![Message classification example](docs/message-classification-example.png)
-
-## Backend Demo
+## Quick Start
 
 ```powershell
-cd backend
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-copy ..\.env.example .env
-python app.py
+pip install -e .[dev]
+python -m nestorder_ai.cli
 ```
 
-Mock endpoint, no API key required:
+Run tests:
 
 ```powershell
-Invoke-RestMethod -Method Post http://127.0.0.1:5000/mock-process -ContentType "application/json" -Body (Get-Content ..\examples\request.json -Raw)
+pytest
 ```
 
-Real endpoint:
+Run API:
 
 ```powershell
-Invoke-RestMethod -Method Post http://127.0.0.1:5000/process -ContentType "application/json" -Body (Get-Content ..\examples\request.json -Raw)
+uvicorn nestorder_ai.api:app --reload
 ```
 
-## Tech Stack
+Then open:
 
-- Python, Flask
-- OpenAI-compatible local model service
-- SiliconFlow-compatible cloud model API
-- Qwen fine-tuning and structured output design
-- DAG-style conflict-detection concept
+```text
+http://127.0.0.1:8000/docs
+```
 
-## Documents
+## Example Output
 
-- `docs/concluding-report.pdf`: final course report
-- `docs/training_loss.png`: fine-tuning training curve
+```json
+{
+  "extracted_tasks": [
+    {
+      "title": "明天上午9点到305实验室提交实验报告",
+      "start_time": "2025-06-21T09:00",
+      "duration_minutes": 60,
+      "priority": 1,
+      "category": "study",
+      "location": "305实验室"
+    }
+  ],
+  "conflicts": [
+    {
+      "event_a": "明天上午9点到305实验室提交实验报告",
+      "event_b": "课程设计答辩",
+      "reason": "time overlap or insufficient commute buffer (0 min)",
+      "suggested_action": "Keep '课程设计答辩' first and reschedule '明天上午9点到305实验室提交实验报告'."
+    }
+  ]
+}
+```
 
-## Security
+## Relation to the Course Report
 
-The original course prototype contained local test keys. This public packaging removes all hard-coded secrets and uses `.env.example` placeholders instead.
+The report describes:
 
+- LoRA-tuned Qwen2.5 for message prioritization and summarization.
+- Qwen2.5-7B-Instruct for user content parsing and structured output.
+- DAG event dependency modeling for conflict detection.
+- Proactive modules including health guardian, space-time optimizer and environment adapter.
+
+This repository keeps the same architecture and JSON contracts, then uses a local rule-based fallback to make the AI chain reproducible on a public GitHub repository.
+
+## Privacy
+
+No private chat logs, API keys or original local secrets are included. Example data is synthetic.

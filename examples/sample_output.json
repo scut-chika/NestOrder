@@ -1,12 +1,37 @@
-[
-  {
-    "title": "Submit project progress report",
-    "category": "work",
-    "priority": 1,
-    "due_time": null,
-    "location": null,
-    "reminder": true,
-    "source_summary": "Friday before work: submit the project progress report."
-  }
-]
-
+{
+  "extracted_tasks": [
+    {
+      "title": "明天上午9点到305实验室提交实验报告",
+      "start_time": "2025-06-21T09:00",
+      "duration_minutes": 60,
+      "priority": 1,
+      "category": "study",
+      "location": "305实验室",
+      "recurrence": {
+        "type": "single",
+        "detail": null,
+        "until": null
+      },
+      "source": "明天上午9点到305实验室提交实验报告，逾期扣分",
+      "reminder": true,
+      "confidence": 0.78,
+      "duration": 60
+    }
+  ],
+  "conflicts": [
+    {
+      "event_a": "明天上午9点到305实验室提交实验报告",
+      "event_b": "课程设计答辩",
+      "reason": "time overlap or insufficient commute buffer (0 min)",
+      "suggested_action": "Keep '课程设计答辩' first and reschedule '明天上午9点到305实验室提交实验报告'."
+    }
+  ],
+  "suggestions": [
+    {
+      "kind": "health_guardian",
+      "message": "Sleep quality is low. Consider postponing low-priority evening task '低优先级夜间整理资料'.",
+      "related_event": "低优先级夜间整理资料",
+      "severity": "warning"
+    }
+  ]
+}

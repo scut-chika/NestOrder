@@ -1,0 +1,15 @@
+{
+  "user": {
+    "average_sleep_hours": 7.5,
+    "last_sleep_hours": 5.0,
+    "bedtime_delay_hours": 2.5,
+    "mood": "tired",
+    "phone_usage_hours": 6.2,
+    "feedback_preference": "balanced"
+  },
+  "external": {
+    "weather": "rain",
+    "traffic_level": "medium",
+    "city": "Guangzhou"
+  }
+}
